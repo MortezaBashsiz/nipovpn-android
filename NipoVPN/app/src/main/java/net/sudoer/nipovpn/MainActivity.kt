@@ -946,7 +946,7 @@ private fun NdConfigScreen(
 
             NdSection("Connection") {
                 NdSegmented(
-                    options = listOf(NdSegOption("http", "HTTP"), NdSegOption("socks5", "SOCKS5")),
+                    options = listOf(NdSegOption("http", "HTTP"), NdSegOption("socks5", "SOCKS5"), NdSegOption("mixed", "Mixed")),
                     value = cfg.protocol,
                     // UDP only needs SOCKS5, so picking HTTP drops it back to both.
                     onChange = { cfg = cfg.copy(protocol = it, traffic = if (it == "http" && cfg.traffic == "udp") "both" else cfg.traffic).normalized() },

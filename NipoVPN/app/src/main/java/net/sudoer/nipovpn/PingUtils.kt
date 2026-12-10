@@ -21,7 +21,7 @@ suspend fun pingGoogleDelayMs(profile: NipoProfile): Long? = withContext(Dispatc
     try {
         when (cfg.protocol.lowercase()) {
             "http" -> pingThroughHttpProxy(port)
-            "socks5" -> pingThroughSocks5Proxy(port)
+            "socks5", "mixed" -> pingThroughSocks5Proxy(port)
             else -> null
         }
     } catch (_: Exception) {

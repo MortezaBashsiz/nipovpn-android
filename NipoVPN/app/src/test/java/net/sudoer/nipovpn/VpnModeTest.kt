@@ -68,6 +68,14 @@ class VpnModeTest {
         assertTrue(yaml.contains("\n  protocol: socks5\n"))
     }
 
+    // "mixed" already answers SOCKS5, so the tunnel can use it as is.
+    @Test
+    fun vpnModeKeepsAMixedProfile() {
+        val yaml = configYaml(NipoConfig(protocol = "mixed").forMode(ConnectionMode.VPN), "/l", 4)
+
+        assertTrue(yaml.contains("\n  protocol: mixed\n"))
+    }
+
     @Test
     fun proxyModeKeepsTheProfilesProtocol() {
         val yaml = configYaml(NipoConfig(protocol = "http").forMode(ConnectionMode.PROXY), "/l", 4)

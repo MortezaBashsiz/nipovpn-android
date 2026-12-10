@@ -55,9 +55,11 @@ fun NipoConfig.normalized(): NipoConfig {
     val normalizedTraffic = traffic.trim().lowercase().takeIf { it in listOf("tcp", "udp", "both") } ?: "both"
 
     // The core refuses UDP-only over HTTP: an HTTP proxy carries only TCP.
+    // "mixed" (core 3.2.0+) serves HTTP and SOCKS5 on one port.
     val normalizedProtocol = when (protocol.trim().lowercase()) {
         "http" -> if (normalizedTraffic == "udp") "socks5" else "http"
         "socks5" -> "socks5"
+        "mixed" -> "mixed"
         else -> "socks5"
     }
 
