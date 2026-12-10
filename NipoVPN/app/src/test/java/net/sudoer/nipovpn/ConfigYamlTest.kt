@@ -105,6 +105,14 @@ class ConfigYamlTest {
         assertTrue(yaml, yaml.contains("\n  protocol: socks5\n"))
     }
 
+    // Core 3.2.0 serves HTTP and SOCKS5 on one port with "protocol: mixed", UDP included.
+    @Test
+    fun aMixedProfileKeepsMixedEvenForUdpOnly() {
+        val yaml = configYaml(NipoConfig(protocol = "MIXED", traffic = "udp").normalized(), "/l", 4)
+
+        assertTrue(yaml, yaml.contains("\n  protocol: mixed\n"))
+    }
+
     // A bare "fakeUrls:" is a YAML null, which the 2.1.0 core rejects as "Error in agent.fakeUrls".
     @Test
     fun emptyListsAreWrittenAsEmptySequences() {

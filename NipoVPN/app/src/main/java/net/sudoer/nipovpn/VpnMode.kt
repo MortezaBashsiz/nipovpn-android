@@ -44,5 +44,6 @@ fun loadConnectionMode(filesDir: File, sdk: Int = Build.VERSION.SDK_INT): Connec
     return ConnectionMode.entries.firstOrNull { it.name == file.readText() } ?: ConnectionMode.PROXY
 }
 
+// tun2socks speaks SOCKS5, which "mixed" also serves, so only HTTP is overridden.
 fun NipoConfig.forMode(mode: ConnectionMode): NipoConfig =
-    if (mode == ConnectionMode.VPN) copy(protocol = "socks5") else this
+    if (mode == ConnectionMode.VPN && protocol != "mixed") copy(protocol = "socks5") else this
